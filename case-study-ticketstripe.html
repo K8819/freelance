@@ -57,17 +57,15 @@
             <section class="border-t border-gray-200 pt-6">
                 <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
                     <h2 class="text-xl font-bold text-gray-900">Editorial Content Calendar (Airtable)</h2>
-                    <!-- Optional: replace href with your public Airtable share URL or assets/ticketstripe-content-calendar.pdf -->
                     <a href="https://airtable.com/embed/appI5uBQxHsWDpTMZ/shrWgmFZgSxHQy8L4" target="_blank" rel="noopener noreferrer" class="inline-block bg-gray-900 hover:bg-gray-800 text-white text-sm font-semibold px-4 py-2 rounded-lg shadow transition">
-                        Open Content Calendar
+                        Open Full Calendar
                     </a>
                 </div>
                 <p class="text-sm text-gray-700 mb-3">
                     Live view of the content pipeline used to plan SEO topics, assign drafts, and coordinate multi-writer publishing workflows.
                 </p>
                 <div class="border border-gray-300 rounded-xl overflow-hidden bg-gray-100">
-                    <!-- In Airtable: Share view -> Embed this view -> copy the src URL and paste it below -->
-                    <iframe class="airtable-embed w-full h-[500px]" src="YOUR_AIRTABLE_EMBED_URL" frameborder="0" style="background: transparent;" title="Ticketstripe Airtable Content Calendar"></iframe>
+                    <iframe class="airtable-embed w-full h-[533px]" src="https://airtable.com/embed/appI5uBQxHsWDpTMZ/shrWgmFZgSxHQy8L4" frameborder="0" style="background: transparent;" title="Ticketstripe Airtable Content Calendar"></iframe>
                 </div>
             </section>
 
@@ -78,18 +76,12 @@
                         Open / Download Full PDF
                     </a>
                 </div>
-                <div class="border border-gray-300 rounded-xl overflow-hidden bg-gray-100">
-                    <iframe src="assets/case-study-ticketstripe.pdf" title="Ticketstripe PDF Sample" class="w-full h-[650px]"></iframe>
+                <div id="pdf-viewer" data-pdf="assets/case-study-ticketstripe.pdf" class="border border-gray-300 rounded-xl bg-gray-100 p-4 max-h-[750px] overflow-y-auto space-y-4">
+                    <p id="pdf-status" class="text-sm text-gray-500 text-center py-8">Loading PDF preview...</p>
                 </div>
-                <p class="text-xs text-gray-500 mt-2 text-center">Viewing on mobile? Tap <strong>Open / Download Full PDF</strong> above if your browser does not display embedded PDFs.</p>
+                <p class="text-xs text-gray-500 mt-2 text-center">Need to zoom or save a copy? Tap <strong>Open / Download Full PDF</strong> above.</p>
             </section>
         </main>
 
         <footer class="mt-10 pt-6 border-t border-gray-200 text-center text-sm">
-            <a href="case-studies.html" class="text-blue-600 font-semibold hover:underline mr-4">⬅ Back to Case Studies</a> |
-            <a href="portfolio-portal.html" class="text-blue-600 font-semibold hover:underline mx-4">Portfolio Portal</a> |
-            <a href="index.html" class="text-blue-600 font-semibold hover:underline ml-4">🏠 Main Hub</a>
-        </footer>
-    </div>
-</body>
-</html>
+            <a href="case-studies.html" class="text-blue-600 font-semibold hover:underline mr-4">⬅ Back to Case Studies
