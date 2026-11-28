@@ -84,4 +84,35 @@
         </main>
 
         <footer class="mt-10 pt-6 border-t border-gray-200 text-center text-sm">
-            <a href="case-studies.html" class="text-blue-600 font-semibold hover:underline mr-4">⬅ Back to Case Studies
+            <a href="case-studies.html" class="text-blue-600 font-semibold hover:underline mr-4">⬅ Back to Case Studies</a> |
+            <a href="portfolio-portal.html" class="text-blue-600 font-semibold hover:underline mx-4">Portfolio Portal</a> |
+            <a href="index.html" class="text-blue-600 font-semibold hover:underline ml-4">🏠 Main Hub</a>
+        </footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        const container = document.getElementById('pdf-viewer');
+        const statusEl = document.getElementById('pdf-status');
+        const pdfUrl = container.dataset.pdf;
+
+        pdfjsLib.getDocument(pdfUrl).promise.then(async (pdf) => {
+            statusEl.remove();
+            for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+                const page = await pdf.getPage(pageNum);
+                const viewport = page.getViewport({ scale: 1.5 });
+                const canvas = document.createElement('canvas');
+                const ctx = canvas.getContext('2d');
+                canvas.width = viewport.width;
+                canvas.height = viewport.height;
+                canvas.className = 'w-full h-auto rounded shadow bg-white';
+                container.appendChild(canvas);
+                await page.render({ canvasContext: ctx, viewport }).promise;
+            }
+        }).catch(() => {
+            statusEl.textContent = 'Preview could not load. Verify assets/case-study-ticketstripe.pdf exists or tap Open / Download Full PDF above.';
+        });
+    </script>
+</body>
+</html>
